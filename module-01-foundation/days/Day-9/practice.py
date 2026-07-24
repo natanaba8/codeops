@@ -1,56 +1,146 @@
-from bank import AccountFactory
-from registry import AccountRegistry
+from collections import deque
+import heapq
 
-# Create registry
-registry = AccountRegistry()
+# ==========================================================
+# 1. Binary Search Tree (BST)
+# ==========================================================
 
-# Create accounts
-acc1 = AccountFactory.create("savings", "Dawit", "A100", 5000)
-acc2 = AccountFactory.create("current", "Abebe", "A101", 1200)
-acc3 = AccountFactory.create("savings", "Selam", "A102", 9000)
-acc4 = AccountFactory.create("current", "Bruk", "A103", 2500)
+print("1. Binary Search Tree")
 
-# Add accounts
-registry.add(acc1)
-registry.add(acc2)
-registry.add(acc3)
-registry.add(acc4)
+class Node:
+    def __init__(self, value):
+        self.value = value
+        self.left = None
+        self.right = None
 
-# Perform transactions
-acc1.deposit(500)
-acc1.withdraw(200)
+def insert(root, value):
+    if root is None:
+        return Node(value)
 
-acc2.deposit(100)
+    if value < root.value:
+        root.left = insert(root.left, value)
+    else:
+        root.right = insert(root.right, value)
 
-acc3.withdraw(1000)
-acc3.deposit(200)
+    return root
 
-acc4.deposit(300)
+def inorder(root):
+    if root:
+        inorder(root.left)
+        print(root.value, end=" ")
+        inorder(root.right)
 
-# ----------------------------
-# Top balances
-# ----------------------------
-print("Top 3 Accounts")
+balances = [500, 200, 700, 100, 300, 600, 800]
 
-for account in registry.top_by_balance(3):
-    print(account)
+root = None
+for balance in balances:
+    root = insert(root, balance)
 
-# ----------------------------
-# Binary search
-# ----------------------------
-print("\nFind Account A102")
+print("In-order Traversal (Sorted):")
+inorder(root)
+print()
 
-account = registry.find_by_number("A102")
+# ==========================================================
+# 2. Tree Height
+# ==========================================================
 
-if account:
-    print(account)
-else:
-    print("Not found")
+print("\n2. Tree Height")
 
-# ----------------------------
-# Recursive total
-# ----------------------------
-print("\nTransaction Total")
+def height(node):
+    if node is None:
+        return 0
+    return 1 + max(height(node.left), height(node.right))
 
-print("Dawit:", registry.total_transactions("A100"))
-print("Selam:", registry.total_transactions("A102"))
+print("Tree Height:", height(root))
+
+# ==========================================================
+# 3. Breadth-First Search (BFS)
+# ==========================================================
+
+print("\n3. Breadth-First Search")
+
+graph = {
+    "A": ["B", "C"],
+    "B": ["D", "E"],
+    "C": ["F"],
+    "D": [],
+    "E": ["F"],
+    "F": []
+}
+
+def bfs(graph, start):
+    visited = set()
+    queue = deque([start])
+
+    while queue:
+        vertex = queue.popleft()
+
+        if vertex not in visited:
+            visited.add(vertex)
+
+            for neighbor in graph[vertex]:
+                if neighbor not in visited:
+                    queue.append(neighbor)
+
+    return visited
+
+print("Reachable Vertices:", bfs(graph, "A"))
+
+# ==========================================================
+# 4. Depth-First Search (DFS)
+# ==========================================================
+
+print("\n4. Depth-First Search")
+
+def dfs(graph, start, visited=None):
+    if visited is None:
+        visited = []
+
+    visited.append(start)
+
+    for neighbor in graph[start]:
+        if neighbor not in visited:
+            dfs(graph, neighbor, visited)
+
+    return visited
+
+print("DFS Visit Order:", dfs(graph, "A"))
+
+# BFS visit order for comparison
+def bfs_order(graph, start):
+    visited = []
+    queue = deque([start])
+
+    while queue:
+        vertex = queue.popleft()
+
+        if vertex not in visited:
+            visited.append(vertex)
+
+            for neighbor in graph[vertex]:
+                if neighbor not in visited:
+                    queue.append(neighbor)
+
+    return visited
+
+print("BFS Visit Order:", bfs_order(graph, "A"))
+
+# ==========================================================
+# 5. Priority Queue using heapq
+# ==========================================================
+
+print("\n5. Priority Queue")
+
+tasks = []
+
+heapq.heappush(tasks, (3, "Write report"))
+heapq.heappush(tasks, (1, "Pay bills"))
+heapq.heappush(tasks, (5, "Exercise"))
+heapq.heappush(tasks, (2, "Attend meeting"))
+heapq.heappush(tasks, (4, "Read emails"))
+
+print("Tasks by Priority:")
+
+while tasks:
+    priority, task = heapq.heappop(tasks)
+    print(f"Priority {priority}: {task}")
