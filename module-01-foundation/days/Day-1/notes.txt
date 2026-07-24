@@ -1,4 +1,15 @@
-Today I learned:
-- Terminal
-- Git
-- GitHub
+# Day-01 Notes
+
+## Five Terminal Commands
+
+- pwd - Displays the current working directory.
+- ls - Lists files and folders in the current directory.
+- cd - Changes to another directory.
+- mkdir - Creates a new directory.
+- touch - Creates a new empty file.
+
+## Three Git Commands
+
+- git init - Creates a new Git repository.
+- git status - Shows the current status of tracked and untracked files.
+- git add - Stages files so they can be committed.
