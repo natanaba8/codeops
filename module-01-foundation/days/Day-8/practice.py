@@ -1,56 +1,145 @@
-from bank import AccountFactory
-from registry import AccountRegistry
+import random
 
-# Create registry
-registry = AccountRegistry()
+# ==========================================================
+# 1. Recursive Functions
+# ==========================================================
 
-# Create accounts
-acc1 = AccountFactory.create("savings", "Dawit", "A100", 5000)
-acc2 = AccountFactory.create("current", "Abebe", "A101", 1200)
-acc3 = AccountFactory.create("savings", "Selam", "A102", 9000)
-acc4 = AccountFactory.create("current", "Bruk", "A103", 2500)
+print("1. Recursive Functions")
 
-# Add accounts
-registry.add(acc1)
-registry.add(acc2)
-registry.add(acc3)
-registry.add(acc4)
+def total(nums):
+    if not nums:
+        return 0
+    return nums[0] + total(nums[1:])
 
-# Perform transactions
-acc1.deposit(500)
-acc1.withdraw(200)
+def count_down(n):
+    if n <= 0:
+        return
+    print(n)
+    count_down(n - 1)
 
-acc2.deposit(100)
+numbers = [10, 20, 30, 40, 50]
+print("Sum:", total(numbers))
 
-acc3.withdraw(1000)
-acc3.deposit(200)
+print("Countdown:")
+count_down(5)
 
-acc4.deposit(300)
+# ==========================================================
+# 2. Binary Search
+# ==========================================================
 
-# ----------------------------
-# Top balances
-# ----------------------------
-print("Top 3 Accounts")
+print("\n2. Binary Search")
 
-for account in registry.top_by_balance(3):
-    print(account)
+def binary_search(items, target):
+    left = 0
+    right = len(items) - 1
 
-# ----------------------------
-# Binary search
-# ----------------------------
-print("\nFind Account A102")
+    while left <= right:
+        mid = (left + right) // 2
 
-account = registry.find_by_number("A102")
+        if items[mid] == target:
+            return mid
+        elif items[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
 
-if account:
-    print(account)
-else:
-    print("Not found")
+    return -1
 
-# ----------------------------
-# Recursive total
-# ----------------------------
-print("\nTransaction Total")
+balances = [100, 200, 300, 400, 500, 600, 700]
 
-print("Dawit:", registry.total_transactions("A100"))
-print("Selam:", registry.total_transactions("A102"))
+target = 500
+index = binary_search(balances, target)
+
+print("Balances:", balances)
+print("Target:", target)
+print("Index:", index)
+
+# ==========================================================
+# 3. Merge Sort
+# ==========================================================
+
+print("\n3. Merge Sort")
+
+def merge(left, right):
+    result = []
+    i = j = 0
+
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+
+    result.extend(left[i:])
+    result.extend(right[j:])
+
+    return result
+
+def merge_sort(items):
+    if len(items) <= 1:
+        return items
+
+    mid = len(items) // 2
+
+    left = merge_sort(items[:mid])
+    right = merge_sort(items[mid:])
+
+    return merge(left, right)
+
+random_list = [random.randint(1, 100) for _ in range(10)]
+
+print("Original:", random_list)
+print("Merge Sort:", merge_sort(random_list))
+print("Python sorted():", sorted(random_list))
+print("Match:", merge_sort(random_list) == sorted(random_list))
+
+# ==========================================================
+# 4. Sort with a Key
+# ==========================================================
+
+print("\n4. Sort by Balance (Descending)")
+
+accounts = [
+    ("Alice", 5000),
+    ("Bob", 3200),
+    ("Charlie", 7800),
+    ("David", 4500)
+]
+
+sorted_accounts = sorted(accounts, key=lambda x: x[1], reverse=True)
+
+print("Sorted Accounts:")
+for name, balance in sorted_accounts:
+    print(name, balance)
+
+# ==========================================================
+# 5. Two Pointers
+# ==========================================================
+
+print("\n5. Two Pointers")
+
+def has_pair(nums, target):
+    left = 0
+    right = len(nums) - 1
+
+    while left < right:
+        current = nums[left] + nums[right]
+
+        if current == target:
+            return True
+        elif current < target:
+            left += 1
+        else:
+            right -= 1
+
+    return False
+
+sorted_numbers = [2, 4, 6, 8, 10, 12, 14]
+
+target = 18
+
+print("Numbers:", sorted_numbers)
+print("Target:", target)
+print("Pair Exists:", has_pair(sorted_numbers, target))
