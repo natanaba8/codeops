@@ -1,0 +1,157 @@
+<!Doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Ethio Telecom - Registration & Flights</title>
+  <meta name="description" content="Register for a fictional Ethio Telecom service, check sample Ethiopian Airlines flights, and view Ethiopia media and a map.">
+
+</head>
+
+<body>
+  <main>
+
+    <section>
+      <h2>Ethio Telecom Registration</h2>
+
+      <form action="/register" method="post" aria-labelledby="reg-title" novalidate>
+        <div>
+          <label for="full-name">Name</label>
+          <input id="full-name" name="fullName" type="text" autocomplete="name" required>
+        </div>
+
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+
+        <div>
+          <label for="tel">Telephone</label>
+          <input
+            id="tel"
+            name="tel"
+            type="tel"
+            inputmode="tel"
+            placeholder="+2519123456789"
+            autocomplete="tel"
+            required
+            pattern="^\+251[0-9]{9}$"
+          >
+          <small>Format: +251 then 9 digits</small>
+        </div>
+
+        <div>
+          <label for="branch">Branch</label>
+          <select id="branch" name="branch" required>
+            <option value="" disabled selected>Select branch</option>
+            <option value="bole">Bole</option>
+            <option value="kazanchis">Kazanchis</option>
+            <option value="piassa">Piassa</option>
+          </select>
+        </div>
+
+        <div>
+          <button type="submit">Register</button>
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <h2>Flights (Sample)</h2>
+
+      <table>
+        <caption>Ethiopian Airlines — 5 sample flights</caption>
+
+        <thead>
+          <tr>
+            <th scope="col">Flight</th>
+            <th scope="col">From</th>
+            <th scope="col">To</th>
+            <th scope="col">Departs</th>
+            <th scope="col">Price ETB</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>ET 701</td>
+            <td>Addis Ababa (ADD)</td>
+            <td>Kilimanjaro (JRO)</td>
+            <td>08:30</td>
+            <td>6500</td>
+          </tr>
+          <tr>
+            <td>ET 763</td>
+            <td>Addis Ababa (ADD)</td>
+            <td>Gondar (GDQ)</td>
+            <td>11:15</td>
+            <td>3900</td>
+          </tr>
+          <tr>
+            <td>ET 555</td>
+            <td>Addis Ababa (ADD)</td>
+            <td>Mekelle (MQX)</td>
+            <td>14:05</td>
+            <td>4200</td>
+          </tr>
+          <tr>
+            <td>ET 872</td>
+            <td>Addis Ababa (ADD)</td>
+            <td>Nairobi (NBO)</td>
+            <td>17:20</td>
+            <td>9750</td>
+          </tr>
+          <tr>
+            <td>ET 901</td>
+            <td>Addis Ababa (ADD)</td>
+            <td>Djibouti (JIB)</td>
+            <td>20:10</td>
+            <td>5250</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Media</h2>
+
+      <figure>
+        <img
+          src=""
+          alt="Rock-hewn church of Saint George in Lalibela, Ethiopia"
+          width="640"
+          height="427"
+          loading="lazy"
+        >
+        <figcaption>Lalibela rock churches are famous and historic.</figcaption>
+      </figure>
+
+      <h2>Map</h2>
+      <iframe
+        title="Map of Ethiopia with Addis Ababa highlighted"
+        src=""
+        loading="lazy"
+        referrerpolicy="no-referrer"
+      ></iframe>
+    </section>
+
+    <section>
+      <h2>Rewrite inaccessible snippet (fixed)</h2>
+
+      <button type="button">Submit</button>
+
+      <div>
+        <label for="username">User name</label>
+        <input type="text" id="username" name="username" placeholder="Enter your name">
+      </div>
+
+      <img src="/logo.png" alt="Ethio Telecom logo">
+    </section>
+
+  </main>
+</body>
+
+</html>
+```
