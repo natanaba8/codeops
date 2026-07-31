@@ -1,0 +1,82 @@
+:root{
+  --brand-color:#16a34a;
+  --brand-ink:#0b1220;
+  --space:16px;
+  --font-stack:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+
+  --c1:#0ea5e9;
+  --c2:#22c55e;
+  --c3:#f59e0b;
+
+  --c1-hsl:hsl(196,88%,48.2%);
+  --c2-hsl:hsl(136,69%,45.9%);
+  --c3-hsl:hsl(39,92%,49.2%);
+
+  --c1-rgb:rgb(14,165,233);
+  --c2-rgb:rgb(34,197,94);
+  --c3-rgb:rgb(245,158,11);
+}
+
+.cta-button{
+  font-family:var(--font-stack);
+  padding:calc(var(--space)/2) var(--space);
+  background:var(--brand-color);
+  color:var(--brand-ink);
+  border:0;
+  border-radius:10px;
+}
+
+.cta-button:hover{
+  background:var(--brand-color);
+  filter:brightness(1.05);
+}
+
+/* card width test */
+.card{
+  width:300px;
+  padding:24px;
+  border:2px solid #333;
+
+  /* fix it to exactly 300px total */
+  box-sizing:border-box;
+}
+
+/* table styling */
+table.schedule{
+  width:100%;
+  border-collapse:collapse;
+  font-family:var(--font-stack);
+}
+
+table.schedule th,
+table.schedule td{
+  padding:14px 16px;
+  border:1px solid #e5e7eb;
+  text-align:left;
+}
+
+table.schedule thead th{
+  background:#111827;
+  color:#fff;
+  font-weight:700;
+}
+
+table.schedule tbody tr:nth-child(even){
+  background:#f3f4f6;
+}
+
+.palette-swatch{
+  padding:10px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  color:#fff;
+}
+
+.palette-swatch.c1{ background:var(--c1-hsl); }
+.palette-swatch.c1:hover{ background:hsl(196,88%,60%); }
+
+.palette-swatch.c2{ background:var(--c2-hsl); }
+.palette-swatch.c2:hover{ background:hsl(136,69%,58%); }
+
+.palette-swatch.c3{ background:var(--c3-hsl); }
+.palette-swatch.c3:hover{ background:hsl(39,92%,62%); }
