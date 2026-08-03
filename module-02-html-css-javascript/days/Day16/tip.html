@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Fee check</title>
+</head>
+<body>
+
+    <h2>Service Fee check</h2>
+
+    <label>bill amount -</label><br>
+    <input type="number" id="bill"><br><br>
+
+    <label>party size -</label><br>
+    <input type="number" id="partySize"><br><br>
+
+    <label>Payment Method -</label><br>
+    <select id="payment">
+        <option value="telebirr">Telebirr</option>
+        <option value="cbebirr">CBE Birr</option>
+    </select><br><br>
+
+    <button onclick="calculateBill()">calculate</button>
+
+    <h3>result</h3>
+    <p id="result"></p>
+
+    <script>
+        function calculateBill() {
+            let bill = Number(document.getElementById("bill").value);
+            let partySize = Number(document.getElementById("partySize").value);
+            let payment = document.getElementById("payment").value;
+
+            //let tip = 0;
+
+           let tip = bill > 300 ? bill * 0.10 : bill * 0.05;
+
+            // if (bill > 300) {
+            //     tip = bill * 0.10;
+            // } else {
+            //     tip = bill * 0.05;
+            // }
+
+            let total = bill + tip;
+
+            switch (payment) {
+                case "telebirr":
+                    total += 5;
+                    break;
+                case "cbebirr":
+                    total += 3;
+                    break;
+                default:
+                    break;
+            }
+
+            let per_person = total / partySize;
+                document.getElementById("result").innerHTML = `
+                Bill: ${bill} ETB <br>
+                Party Size: ${partySize} <br>
+                Total: ${total} ETB <br>
+                Individual Person Pays: ${per_person.toFixed(2)} ETB`;
+        }
+    </script>
+
+</body>
+</html>
