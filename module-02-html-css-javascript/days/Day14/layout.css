@@ -1,0 +1,175 @@
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f6f7fb;
+  color: #0f172a;
+}
+
+/* ====== Page skeleton (Grid) ======
+   • .page is a Grid with rows auto / 1fr / auto.
+*/
+.page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+/* ====== Sticky navbar (Flexbox) ======
+   • logo left, links right, sticky to top
+*/
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 14px 16px;
+  background: rgba(246, 247, 251, 0.95);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.logo {
+  font-weight: bold;
+}
+.target-image {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  display: block;
+  margin: 0 auto 16px;
+}
+
+
+.links {
+  display: flex;
+  gap: 12px;
+}
+
+.links a {
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: #0f172a;
+  text-decoration: none;
+}
+
+.links a:hover {
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.links .cta {
+  background: #111827;
+  color: white;
+}
+
+/* Hero + content */
+.hero {
+  padding: 18px 16px;
+  background: white;
+}
+
+.content {
+  padding: 16px;
+}
+
+/* ====== Menu grid ======
+   • repeat(auto-fit, minmax(220px, 1fr))
+*/
+.menu {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+/* ====== Card ======
+   • Flexbox column
+   • price pinned to bottom using margin-top: auto
+*/
+.card {
+  background: white;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 16px;
+
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-height: 240px;
+
+  position: relative; /* for badge positioning */
+}
+
+.card .title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.card .desc {
+  margin: 0;
+  color: rgba(15, 23, 42, 0.75);
+}
+
+.card .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card .meta span {
+  font-size: 13px;
+  padding: 4px 8px;
+  background: rgba(15, 23, 42, 0.05);
+  border-radius: 999px;
+}
+
+.card .price {
+  margin-top: auto; /* pins to bottom */
+  font-weight: bold;
+  font-size: 20px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+/* ====== Popular badge (relative + absolute) ====== */
+.card .badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+
+  background: #ffedd5;
+  border: 1px solid rgba(124, 45, 18, 0.25);
+  color: #7c2d12;
+
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+/* Footer */
+.footer {
+  padding: 14px 16px;
+  text-align: center;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* Mobile reflow test */
+@media (max-width: 480px) {
+  .links a {
+    display: none; /* keep navbar simple on small screens */
+  }
+  .links a.cta {
+    display: inline-block;
+  }
+}

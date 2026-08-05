@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="layout.css" />
+    <title>Menu</title>
+</head>
+<body>
+
+    <div class="page">
+      <!-- Sticky navbar (Flexbox) -->
+      <nav class="navbar">
+        <div class="logo">MyShop</div>
+
+        <div class="links">
+          <a href="#menu">Menu</a>
+          <a href="#deals">Deals</a>
+          <a href="#about">About</a>
+          <a class="cta" href="#contact">Contact</a>
+        </div>
+      </nav>
+
+      <!-- Grid skeleton middle content -->
+      <header class="hero">
+        <h1>Fresh picks</h1>
+        <p>Responsive Grid + Flexbox cards.</p>
+      </header>
+
+      <main class="content" id="menu">
+        <img class="target-image" src="target.png" alt="Target layouts (desktop and mobile)" />
+        <!-- Menu grid (auto-fit + minmax) -->
+        <section class="menu" aria-label="Menu items">
+  <article class="card">
+    <h3 class="title">Doro Wat</h3>
+    <p class="desc">Spiced chicken stew with berbere sauce.</p>
+    <div class="meta">
+      <span>Spicy</span>
+      <span>Chicken</span>
+    </div>
+    <div class="price">Birr 1,250</div>
+  </article>
+
+  <article class="card popular">
+    <span class="badge">Popular</span>
+    <h3 class="title">Shiro</h3>
+    <p class="desc">Chickpea stew (reddish lentil/chickpea) served with injera.</p>
+    <div class="meta">
+      <span>Vegetarian</span>
+      <span>Berbere</span>
+    </div>
+    <div class="price">Birr 850</div>
+  </article>
+
+  <article class="card">
+    <h3 class="title">Misir Wat</h3>
+    <p class="desc">Spiced red lentil stew with berbere.</p>
+    <div class="meta">
+      <span>Vegetarian</span>
+      <span>Lentils</span>
+    </div>
+    <div class="price">Birr 900</div>
+  </article>
+
+  <article class="card">
+    <h3 class="title">Tibs (Beef)</h3>
+    <p class="desc">Sautéed spiced beef with onions and peppers.</p>
+    <div class="meta">
+      <span>Beef</span>
+      <span>Grilled</span>
+    </div>
+    <div class="price">Birr 1,450</div>
+  </article>
+
+  <article class="card">
+    <h3 class="title">Key Wot</h3>
+    <p class="desc">Spiced beef stew with berbere.</p>
+    <div class="meta">
+      <span>Spicy</span>
+      <span>Beef</span>
+    </div>
+    <div class="price">Birr 1,300</div>
+  </article>
+
+  <article class="card">
+    <h3 class="title">Gomen</h3>
+    <p class="desc">Braised collard greens with garlic and spices.</p>
+    <div class="meta">
+      <span>Vegetarian</span>
+      <span>Greens</span>
+    </div>
+    <div class="price">Birr 700</div>
+  </article>
+</section>
+      </main>
+
+      <footer class="footer">
+        <small>© <span id="year"></span> MyShop</small>
+      </footer>
+    </div>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    
+</body>
+</html>
