@@ -1,0 +1,804 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Display",
+        "SF Pro Text",
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+
+    color: #1d1d1f;
+    background: #fff;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+
+/* NAVIGATION */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    width: 100%;
+    height: 44px;
+
+    background: rgba(250, 250, 252, 0.92);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.nav-container {
+    width: min(1024px, calc(100% - 40px));
+    height: 44px;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.apple-logo {
+    display: flex;
+    align-items: center;
+
+    color: #1d1d1f;
+}
+
+.desktop-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 30px;
+
+    height: 100%;
+
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.desktop-nav a {
+    transition: color 0.2s ease;
+}
+
+.desktop-nav a:hover {
+    color: #777;
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+
+    gap: 22px;
+}
+
+.nav-icons button {
+    border: 0;
+    background: transparent;
+
+    color: #1d1d1f;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+}
+
+
+/* GENERAL HERO */
+
+.hero {
+    position: relative;
+
+    width: 100%;
+    height: 692px;
+
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero > img {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    inset: 0;
+
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 600px;
+
+    padding: 55px 20px 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero h1,
+.hero h2 {
+    letter-spacing: -0.025em;
+}
+
+.hero h1 {
+    font-size: 56px;
+    line-height: 1.05;
+
+    font-weight: 600;
+}
+
+.hero h2 {
+    font-size: 52px;
+    line-height: 1.05;
+
+    font-weight: 600;
+}
+
+.hero p {
+    margin-top: 12px;
+
+    font-size: 24px;
+    line-height: 1.25;
+
+    letter-spacing: -0.01em;
+}
+
+.hero-links {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 28px;
+
+    margin-top: 22px;
+}
+
+.hero a {
+    color: #06c;
+
+    font-size: 21px;
+}
+
+.hero a:hover {
+    text-decoration: underline;
+}
+
+.hero-button {
+    display: inline-block;
+
+    /* Apple-style blue */
+    color: #0066cc;
+
+    font-size: 21px;
+    font-weight: 400;
+
+    line-height: 1.2;
+
+    margin-top: 20px;
+
+    padding: 0;
+
+    background: transparent;
+    border: none;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        text-decoration-color 0.2s ease;
+}
+
+.hero-button:hover {
+    color: #0077ed;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.hero-button:focus-visible {
+    outline: 2px solid #0071e3;
+    outline-offset: 5px;
+    border-radius: 3px;
+}
+.hero-buttons {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 28px;
+
+    margin-top: 2px;
+}
+
+.hero-buttons .hero-button {
+    margin-top: 20px;
+}
+.iphone-hero .hero-button {
+    color: #2997ff;
+}
+
+.iphone-hero .hero-button:hover {
+    color: #4aa9ff;
+}
+
+
+.light-text {
+    color: #fff;
+}
+
+.light-text a {
+    color: #2997ff;
+}
+
+
+/*  COLLEG */
+
+.college {
+    background: #f5f5f7;
+}
+
+.college > img {
+    object-position: center bottom;
+}
+
+.college .hero-content {
+    max-width: 620px;
+}
+
+.college h1 {
+    font-size: 52px;
+}
+
+.college p {
+    max-width: 580px;
+
+    font-size: 21px;
+}
+
+
+/* IPHONE */
+
+.iphone {
+    height: 692px;
+
+    background: #000;
+}
+
+.iphone .hero-content {
+    padding-top: 65px;
+}
+
+.iphone > img {
+    object-position: center center;
+}
+
+
+/* MACBOOK AIR */
+
+.macbook-air {
+    background: #f5f5f7;
+}
+
+.macbook-air > img {
+    object-position: center bottom;
+}
+
+.macbook-air .hero-content {
+    padding-top: 55px;
+}
+
+
+/* PRODUCT GRID */
+
+.product-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 12px;
+
+    padding: 12px;
+}
+
+.product-card {
+    position: relative;
+
+    height: 580px;
+
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.product-card > img {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    z-index: 1;
+}
+
+.card-content {
+    position: relative;
+
+    z-index: 2;
+
+    padding: 45px 25px 0;
+
+    max-width: 550px;
+}
+
+.card-content h2 {
+    font-size: 40px;
+    font-weight: 600;
+
+    letter-spacing: -0.025em;
+}
+
+.card-content p {
+    margin-top: 8px;
+
+    font-size: 21px;
+    line-height: 1.25;
+}
+
+.card-content .hero-links {
+    margin-top: 17px;
+}
+
+.card-content .hero-links a {
+    font-size: 17px;
+}
+
+
+/* INDIVIDUAL CARDS */
+
+.ipad-air {
+    background: #f5f5f7;
+}
+
+.macbook-pro {
+    background: #000;
+}
+
+.apple-watch {
+    background: #f5f5f7;
+}
+
+.ipad-pro {
+    background: #000;
+}
+
+.watch-icon {
+    font-size: 32px;
+}
+
+
+/* PROMOTIONAL SECTIONS */
+
+.promo {
+    min-height: 520px;
+
+    margin-top: 12px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.promo-content {
+    position: relative;
+    z-index: 2;
+
+    padding: 65px 20px 40px;
+
+    max-width: 580px;
+}
+
+.promo h2 {
+    font-size: 42px;
+
+    font-weight: 600;
+
+    letter-spacing: -0.025em;
+}
+
+.promo p {
+    margin-top: 10px;
+
+    font-size: 21px;
+
+    line-height: 1.3;
+}
+
+.promo a {
+    display: inline-block;
+
+    margin-top: 18px;
+
+    color: #06c;
+
+    font-size: 17px;
+}
+
+.promo a:hover {
+    text-decoration: underline;
+}
+
+.apple-small {
+    font-size: 30px;
+}
+
+
+/* TRADE IN */
+
+.trade-in {
+    background:
+        linear-gradient(
+            to bottom,
+            #eef7ff,
+            #f5f5f7
+        );
+}
+
+
+/* APPLE CARD */
+
+.apple-card {
+    background:
+        linear-gradient(
+            135deg,
+            #f8f8f8,
+            #e8e8e8
+        );
+}
+
+
+/* FOOTER  */
+
+footer {
+    padding: 40px 20px;
+
+    background: #f5f5f7;
+
+    color: #6e6e73;
+
+    text-align: center;
+
+    font-size: 12px;
+}
+
+footer p {
+    margin-bottom: 18px;
+}
+
+footer div {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 25px;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    .desktop-nav {
+        gap: 15px;
+    }
+
+    .desktop-nav a:nth-child(n+7) {
+        display: none;
+    }
+
+    .hero {
+        height: 620px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero h2 {
+        font-size: 44px;
+    }
+
+    .hero p {
+        font-size: 21px;
+    }
+
+    .product-card {
+        height: 500px;
+    }
+}
+
+
+/* MOBILE  */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        height: 48px;
+    }
+
+    .nav-container {
+        width: calc(100% - 32px);
+        height: 48px;
+    }
+
+    .desktop-nav {
+        display: none;
+    }
+
+    .nav-icons {
+        gap: 18px;
+    }
+
+    .hero {
+        height: 600px;
+    }
+
+    .hero-content {
+        padding-top: 45px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero h2 {
+        font-size: 38px;
+    }
+
+    .hero p {
+        font-size: 19px;
+    }
+
+    .hero a {
+        font-size: 17px;
+    }
+
+    .hero-links {
+        gap: 20px;
+    }
+
+     .hero-button {
+        font-size: 17px;
+    }
+
+    .hero-buttons {
+        gap: 22px;
+    }
+
+    .college {
+        height: 600px;
+    }
+
+    .college h1 {
+        font-size: 40px;
+    }
+
+    .college p {
+        font-size: 18px;
+    }
+
+    .iphone {
+        height: 600px;
+    }
+
+    .macbook-air {
+        height: 600px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+
+        padding: 8px;
+
+        gap: 8px;
+    }
+
+    .product-card {
+        height: 500px;
+    }
+
+    .card-content {
+        padding-top: 40px;
+    }
+
+    .card-content h2 {
+        font-size: 34px;
+    }
+
+    .card-content p {
+        font-size: 18px;
+    }
+
+    .promo {
+        min-height: 420px;
+
+        margin-top: 8px;
+    }
+
+    .promo h2 {
+        font-size: 34px;
+    }
+
+    .promo p {
+        font-size: 18px;
+    }
+
+    footer div {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+.endless-animation {
+    width: 100%;
+    overflow: hidden;
+    padding: 70px 0 90px;
+    background: #f5f5f7;
+}
+
+.endless-animation h2 {
+    margin-bottom: 35px;
+
+    text-align: center;
+
+    font-size: 48px;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+
+    color: #1d1d1f;
+}
+
+
+/* Moving row */
+
+.animation-track {
+    display: flex;
+    width: max-content;
+    gap: 20px;
+
+    animation: entertainment-scroll 35s linear infinite;
+}
+
+
+/* Individual cards */
+
+.media-card {
+    width: 520px;
+    height: 295px;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+
+    border-radius: 8px;
+
+    background: #ddd;
+
+    transition: transform 0.4s ease;
+}
+
+.media-card:hover {
+    transform: scale(1.025);
+}
+
+
+/* Actual Apple image */
+
+.media-card img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/* Endless horizontal animation */
+
+@keyframes entertainment-scroll {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+
+}
+
+
+/* Pause when hovering */
+
+.endless-animation:hover .animation-track {
+    animation-play-state: paused;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .endless-animation {
+        padding: 50px 0 60px;
+    }
+
+    .endless-animation h2 {
+        font-size: 36px;
+        margin-bottom: 25px;
+    }
+
+    .animation-track {
+        gap: 12px;
+        animation-duration: 28s;
+    }
+
+    .media-card {
+        width: 320px;
+        height: 180px;
+    }
+
+}
